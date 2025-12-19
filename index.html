@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>NOTICING</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Intro -->
+    <div id="intro" class="screen">
+      <h1>NOTICING</h1>
+      <p class="subtitle">A practice of staying awake</p>
+      <div class="why">
+        <p>Every year, someone publishes a new list of "essential skills for the future."</p>
+        <p>These aren't skills. They're symptoms of something deeper: <strong>imagination</strong>.</p>
+        <p>You can't train imagination. You can only create conditions for it.</p>
+        <p>This game gives you permission to pay attention differently.</p>
+      </div>
+      <div class="btn-group">
+        <button onclick="app.start()">Begin</button>
+      </div>
+    </div>
+
+    <!-- Mode Selection -->
+    <div id="mode-select" class="screen hidden">
+      <h2>Choose your mode</h2>
+      <div class="mode-cards">
+        <button class="mode-card" onclick="app.setMode('ANCHORED')">
+          <h3>ANCHORED</h3>
+          <p>Stay in one place. A chair, a bench, a corner of your home.</p>
+        </button>
+        <button class="mode-card" onclick="app.setMode('ROAMING')">
+          <h3>ROAMING</h3>
+          <p>Move through space. Walk, wander, explore.</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- Game Type -->
+    <div id="game-type" class="screen hidden">
+      <h2>How will you play?</h2>
+      <div class="btn-group">
+        <button onclick="app.startSolo()">Solo</button>
+        <button onclick="app.startPassPlay()">Pass & Play</button>
+      </div>
+    </div>
+
+    <!-- Pass & Play Setup -->
+    <div id="passplay-setup" class="screen hidden">
+      <h2>Who's playing?</h2>
+      <input type="text" id="player-input" placeholder="Enter name">
+      <button onclick="app.addPlayer()">Add Player</button>
+      <ul id="player-list"></ul>
+      <button class="primary" onclick="app.startGame()" style="margin-top: 2rem">Start Game</button>
+    </div>
+
+    <!-- Card View -->
+    <div id="card-view" class="screen hidden">
+      <div class="card-container">
+        <div class="card" id="current-card">
+          <div class="card-suit"></div>
+          <div class="card-content">
+            <h3 class="card-title"></h3>
+            <p class="card-prompt"></p>
+            <p class="card-context"></p>
+          </div>
+          <div class="card-actions">
+            <button onclick="app.completeCard()">Complete</button>
+            <button class="secondary" onclick="app.skipCard()">Skip</button>
+          </div>
+        </div>
+      </div>
+      <div class="progress">
+        <span id="card-count">0/5</span>
+      </div>
+    </div>
+
+    <!-- Session Complete -->
+    <div id="complete" class="screen hidden">
+      <h2>Session complete</h2>
+      <p class="completion-msg"></p>
+      <div class="btn-group">
+        <button onclick="app.printSession()">Print Session</button>
+        <button onclick="app.viewHistory()">View History</button>
+        <button class="secondary" onclick="app.reset()">New Session</button>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div id="history" class="screen hidden">
+      <h2>Your history</h2>
+      <div id="history-list"></div>
+      <button class="secondary" onclick="app.reset()">Back</button>
+    </div>
+  </div>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
