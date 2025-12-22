@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>meldfunction - GitHub Projects</title>
+  <link rel="stylesheet" href="portfolio-styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>meldfunction</h1>
+      <p class="tagline">Systems thinker • Co-founder @ The Present of Work • CrowdWork Cooperative</p>
+      <p class="bio">Building practice infrastructure for regenerative work relationships.</p>
+      <div class="links">
+        <a href="https://github.com/meldfunction" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loading" class="loading">
+      <p>Loading repositories...</p>
+    </section>
+
+    <section id="error" class="error hidden">
+      <p>Failed to load repositories. Please try again later.</p>
+    </section>
+
+    <section id="projects" class="hidden">
+      <!-- Active Projects -->
+      <div class="category">
+        <h2>🎯 Active Projects</h2>
+        <p class="category-desc">Recent work, 2024-2025</p>
+        <div id="active-projects" class="project-grid"></div>
+      </div>
+
+      <!-- Tools & Utilities -->
+      <div class="category">
+        <h2>🔧 Tools & Utilities</h2>
+        <p class="category-desc">Scripts, utilities, and productivity tools</p>
+        <div id="tools-utilities" class="project-grid"></div>
+      </div>
+
+      <!-- Learning & Experiments -->
+      <div class="category">
+        <h2>📚 Learning & Experiments</h2>
+        <p class="category-desc">Experiments, tutorials, and learning projects</p>
+        <div id="learning-experiments" class="project-grid"></div>
+      </div>
+
+      <!-- Archived -->
+      <div class="category">
+        <h2>📦 Archived</h2>
+        <p class="category-desc">Historical projects and older work</p>
+        <div id="archived" class="project-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Co-founder of CrowdWork Cooperative | Fiscally sponsored by Inquiring Systems Institute</p>
+      <p class="small">Last updated: <span id="last-updated"></span></p>
+    </div>
+  </footer>
+
+  <script src="portfolio-app.js"></script>
+</body>
+</html>
